@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>คลังยาและเวชภัณฑ์ - รพ.ลานสัก</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts: Sarabun & Kanit -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- SheetJS for Export Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --olive-primary: #556B2F;
+      --olive-dark: #3B4B20;
+      --olive-light: #8FBC8F;
+      --olive-soft: #F2F5ED;
+      --brown-primary: #8B7355;
+      --brown-light: #D2B48C;
+      --brown-soft: #FDFBF7;
+      --text-main: #2C3E50;
+      --border-color: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #F8F9FA;
+      color: var(--text-main);
+      overflow-x: hidden;
+      font-size: 0.92rem;
+    }
+
+    h1, h2, h3, h4, h5, h6, .brand-title {
+      font-family: 'Kanit', sans-serif;
+    }
+
+    /* Mobile Header Navigation Bar */
+    .mobile-navbar {
+      display: none;
+      background: linear-gradient(90deg, var(--olive-primary) 0%, var(--olive-dark) 100%);
+      color: white;
+      padding: 12px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Desktop Sidebar Styling */
+    .sidebar-container {
+      width: 260px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(180deg, var(--olive-primary) 0%, var(--olive-dark) 100%);
+      color: white;
+      z-index: 1000;
+      box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .sidebar-header {
+      padding: 18px 15px;
+      background: rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-nav {
+      padding: 15px 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFF;
+    }
+
+    .nav-btn.active {
+      background: var(--brown-light);
+      color: #332108;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: 260px;
+      padding: 20px 25px;
+      min-height: 100vh;
+      transition: all 0.3s;
+    }
+
+    .card-custom {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+
+    .card-header-olive {
+      background-color: var(--olive-soft);
+      border-bottom: 2px solid var(--olive-primary);
+      color: var(--olive-dark);
+      padding: 12px 20px;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 500;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .card-header-brown {
+      background-color: var(--brown-soft);
+      border-bottom: 2px solid var(--brown-primary);
+      color: var(--brown-primary);
+      padding: 12px 20px;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 500;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .form-label {
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 3px;
+      color: #495057;
+    }
+
+    .form-control-sm, .form-select-sm {
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+    }
+
+    .form-control-sm:focus, .form-select-sm:focus {
+      border-color: var(--olive-primary);
+      box-shadow: 0 0 0 0.2rem rgba(85, 107, 47, 0.25);
+    }
+
+    /* Table & Zebra Striping */
+    .table-custom {
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    .table-custom thead {
+      background-color: var(--olive-primary);
+      color: white;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 400;
+    }
+
+    .table-custom tbody tr:nth-of-type(odd) { background-color: #FFFFFF; }
+    .table-custom tbody tr:nth-of-type(even) { background-color: #F4F6F0; }
+    .table-custom tbody tr:hover { background-color: #E8EEE0 !important; }
+
+    /* Status Badges */
+    .badge-status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-not-ordered { background-color: #FFE2E5; color: #F64E60; }
+    .status-ordered     { background-color: #FFF4DE; color: #FFA800; }
+    .status-followed    { background-color: #E1F0FF; color: #3699FF; }
+    .status-received    { background-color: #C9F7F5; color: #1BC5BD; }
+
+    .stock-not-rec { background-color: #FFF4DE; color: #E67E22; }
+    .stock-rec     { background-color: #D4EDDA; color: #155724; }
+
+    #toast-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      background: var(--olive-dark);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-family: 'Kanit', sans-serif;
+    }
+
+    .item-row-card {
+      background: #FAFAFA;
+      border: 1px dashed var(--olive-light);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-olive { background-color: var(--olive-primary); color: white; }
+    .btn-olive:hover { background-color: var(--olive-dark); color: white; }
+
+    .btn-brown { background-color: var(--brown-primary); color: white; }
+    .btn-brown:hover { background-color: #6E5A42; color: white; }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 991.98px) {
+      .mobile-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .sidebar-container {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100vh;
+        transition: left 0.3s ease;
+      }
+
+      .sidebar-container.show {
+        left: 0;
+      }
+
+      .main-content {
+        margin-left: 0 !important;
+        padding: 15px 12px;
+      }
+
+      .responsive-card-list {
+        display: block !important;
+      }
+
+      .table-responsive-desktop {
+        display: none !important;
+      }
+
+      .mobile-data-card {
+        background: white;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        padding: 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      }
+    }
+
+    @media (min-width: 992px) {
+      .responsive-card-list {
+        display: none !important;
+      }
+      .table-responsive-desktop {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Navigation Bar -->
+  <div class="mobile-navbar">
+    <div class="d-flex align-items-center gap-2">
+      <i class="fa-solid fa-hospital-user fa-lg text-warning"></i>
+      <span class="fw-bold brand-title">รพ.ลานสัก อุทัยธานี</span>
+    </div>
+    <button class="btn btn-sm btn-outline-light border-0" type="button" onclick="toggleSidebar()">
+      <i class="fa-solid fa-bars fa-xl"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification">
+    <i class="fa-solid fa-circle-check me-2"></i> <span id="toast-msg">บันทึกเรียบร้อย</span>
+  </div>
+
+  <!-- Sidebar Overlay for Mobile -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999;"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar-container" id="sidebar">
+    <div class="sidebar-header d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-hospital-user fa-2x text-warning"></i>
+        <div>
+          <div class="fw-bold fs-6 brand-title">รพ.ลานสัก อุทัยธานี</div>
+          <div class="small opacity-75" style="font-size: 0.75rem;">งานคลังยาและเวชภัณฑ์</div>
+        </div>
+      </div>
+      <button class="btn-close btn-close-white d-lg-none" onclick="toggleSidebar()"></button>
+    </div>
+    <div class="sidebar-nav">
+      <button class="nav-btn active" onclick="switchTab('sidebar1')" id="btn-tab1">
+        <i class="fa-solid fa-boxes-packing"></i>
+        <span>1. ตรวจสอบสถานะบิล/คลัง</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('sidebar2')" id="btn-tab2">
+        <i class="fa-solid fa-hand-holding-medical"></i>
+        <span>2. ระบบยืมยาและเวชภัณฑ์</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    
+    <!-- SECTION 1: ตรวจสอบสถานะยาและเวชภัณฑ์ -->
+    <div id="sidebar1" class="tab-section">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0 text-dark fw-bold"><i class="fa-solid fa-clipboard-check text-success me-2"></i>ตรวจสอบสถานะยาและเวชภัณฑ์</h5>
+        <button class="btn btn-outline-success btn-sm fw-bold" onclick="exportToExcel('table-s1', 'สถานะยาและเวชภัณฑ์_รพลานสัก')">
+          <i class="fa-solid fa-file-excel me-1"></i> <span class="d-none d-sm-inline">ส่งออก</span> Excel
+        </button>
+      </div>
+
+      <!-- ฟอร์มบันทึก / แก้ไข (Sidebar 1) -->
+      <div class="card card-custom">
+        <div class="card-header-olive d-flex justify-content-between align-items-center">
+          <span id="s1-form-title"><i class="fa-solid fa-pen-to-square me-1"></i> บันทึกข้อมูลสถานะยา/เวชภัณฑ์</span>
+          <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFormS1">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+        <div class="collapse show" id="collapseFormS1">
+          <div class="card-body p-3">
+            <form id="form-s1" onsubmit="handleS1Submit(event)">
+              <input type="hidden" id="s1-row-index" value="">
+              <input type="hidden" id="s1-item-id" value="">
+
+              <div class="row g-2 mb-2">
+                <div class="col-6 col-md-2">
+                  <label class="form-label">สถานะบิล</label>
+                  <select class="form-select form-select-sm" id="s1-billStatus">
+                    <option value="ยังไม่ได้สั่ง">🔴 ยังไม่ได้สั่ง</option>
+                    <option value="สั่งแล้ว">🟡 สั่งแล้ว</option>
+                    <option value="ตามแล้ว">🔵 ตามแล้ว</option>
+                    <option value="รับแล้ว">🟢 รับแล้ว</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">สถานะคลัง</label>
+                  <select class="form-select form-select-sm" id="s1-stockStatus">
+                    <option value="ยังไม่ได้ตรวจรับ">⏳ ยังไม่ได้ตรวจรับ</option>
+                    <option value="ตรวจรับแล้ว">✅ ตรวจรับแล้ว</option>
+                  </select>
+                </div>
+                <div class="col-4 col-md-2">
+                  <label class="form-label">ขอซื้อ/ขอจ้าง</label>
+                  <input type="number" class="form-control form-control-sm" id="s1-reqNo" placeholder="เลขที่">
+                </div>
+                <div class="col-4 col-md-2">
+                  <label class="form-label">ขออนุมัติ</label>
+                  <input type="number" class="form-control form-control-sm" id="s1-apprNo" placeholder="เลขที่">
+                </div>
+                <div class="col-4 col-md-2">
+                  <label class="form-label">ใบสั่งซื้อ</label>
+                  <input type="number" class="form-control form-control-sm" id="s1-poNo" placeholder="เลขที่">
+                </div>
+                <div class="col-12 col-md-2">
+                  <label class="form-label">บริษัท</label>
+                  <input type="text" class="form-control form-control-sm" id="s1-company" list="dl-companies" placeholder="ชื่อบริษัท..." required>
+                  <datalist id="dl-companies"></datalist>
+                </div>
+              </div>
+
+              <!-- รายการยา/เวชภัณฑ์ -->
+              <div id="s1-items-container"></div>
+
+              <div id="add-item-btn-wrapper" class="mb-3">
+                <button type="button" class="btn btn-sm btn-outline-secondary w-100" onclick="addS1ItemRow()">
+                  <i class="fa-solid fa-plus me-1"></i> เพิ่มรายการสินค้าในบิลนี้
+                </button>
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-6 col-md-2">
+                  <label class="form-label">เลขที่โครงการ</label>
+                  <input type="text" class="form-control form-control-sm" id="s1-projectNo">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">เลขที่ใบสั่งของ</label>
+                  <input type="text" class="form-control form-control-sm" id="s1-orderDocNo">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่ตรวจรับ</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-receiveDate">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่ส่งเอกสารต่อ</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-sendDocDate">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่รับเอกสารกลับ</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-returnDocDate">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่ทำ PO</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-poDate">
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่เสนอ หน.จนท.</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-submitChiefDate">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">วันที่ส่งตั้งเบิก</label>
+                  <input type="date" class="form-control form-control-sm" id="s1-billingDate">
+                </div>
+                <div class="col-12 col-md-8">
+                  <label class="form-label">หมายเหตุ</label>
+                  <input type="text" class="form-control form-control-sm" id="s1-remark" placeholder="หมายเหตุเพิ่มเติม...">
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn btn-sm btn-light w-50 w-md-auto" onclick="resetS1Form()">ยกเลิก</button>
+                <button type="submit" class="btn btn-sm btn-olive px-4 fw-bold w-50 w-md-auto"><i class="fa-solid fa-save me-1"></i> บันทึก</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ส่วนแสดงข้อมูล Sheet 1 -->
+      <div class="card card-custom">
+        <div class="card-body p-0">
+          <div class="table-responsive table-responsive-desktop" style="max-height: 500px;">
+            <table class="table table-custom table-hover mb-0" id="table-s1">
+              <thead>
+                <tr>
+                  <th class="text-center">จัดการ</th>
+                  <th>สถานะบิล</th>
+                  <th>สถานะคลัง</th>
+                  <th>ขอซื้อ</th>
+                  <th>ขออนุมัติ</th>
+                  <th>ใบสั่งซื้อ</th>
+                  <th>บริษัท</th>
+                  <th>รายการยา/เวชภัณฑ์</th>
+                  <th>ซื้อร่วม</th>
+                  <th>ED/NED</th>
+                  <th class="text-end">จำนวน</th>
+                  <th class="text-end">ราคา/หน่วย</th>
+                  <th class="text-end">มูลค่า (บาท)</th>
+                  <th>วันตรวจรับ</th>
+                  <th>หมายเหตุ</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-s1">
+                <tr><td colspan="15" class="text-center py-4 text-muted">กำลังโหลดข้อมูล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="responsive-card-list p-2" id="card-list-s1">
+            <div class="text-center text-muted py-3">กำลังโหลดข้อมูล...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ระบบยืมยาและเวชภัณฑ์ -->
+    <div id="sidebar2" class="tab-section" style="display: none;">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0 text-dark fw-bold"><i class="fa-solid fa-hand-holding-medical text-warning me-2"></i>ระบบยืมยาและเวชภัณฑ์</h5>
+        <button class="btn btn-outline-success btn-sm fw-bold" onclick="exportToExcel('table-s2', 'ยืมยาและเวชภัณฑ์_รพลานสัก')">
+          <i class="fa-solid fa-file-excel me-1"></i> <span class="d-none d-sm-inline">ส่งออก</span> Excel
+        </button>
+      </div>
+
+      <!-- ฟอร์มบันทึก / แก้ไข (Sidebar 2) -->
+      <div class="card card-custom">
+        <div class="card-header-brown d-flex justify-content-between align-items-center">
+          <span id="s2-form-title"><i class="fa-solid fa-pen-to-square me-1"></i> บันทึกรายการยืมยา/เวชภัณฑ์</span>
+          <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFormS2">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+        <div class="collapse show" id="collapseFormS2">
+          <div class="card-body p-3">
+            <form id="form-s2" onsubmit="handleS2Submit(event)">
+              <input type="hidden" id="s2-row-index" value="">
+              <input type="hidden" id="s2-item-id" value="">
+
+              <div class="row g-2 mb-2">
+                <div class="col-7 col-md-3">
+                  <label class="form-label">หน่วยงาน</label>
+                  <input type="text" class="form-control form-control-sm" id="s2-department" placeholder="หน่วยงาน..." required>
+                </div>
+                <div class="col-5 col-md-2">
+                  <label class="form-label">ประเภท</label>
+                  <select class="form-select form-select-sm" id="s2-itemType">
+                    <option value="ยา">💊 ยา</option>
+                    <option value="เวชภัณฑ์">🩺 เวชภัณฑ์</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label">รายการ</label>
+                  <input type="text" class="form-control form-control-sm" id="s2-itemName" list="dl-drugs" placeholder="ระบุรายการ..." required>
+                  <datalist id="dl-drugs"></datalist>
+                </div>
+                <div class="col-6 col-md-1">
+                  <label class="form-label">จำนวน</label>
+                  <input type="number" step="any" class="form-control form-control-sm" id="s2-qty" required>
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label">หน่วย</label>
+                  <input type="text" class="form-control form-control-sm" id="s2-unit" list="dl-units" placeholder="เช่น กล่อง">
+                  <datalist id="dl-units"></datalist>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-6 col-md-3">
+                  <label class="form-label">วันที่ยืม</label>
+                  <input type="date" class="form-control form-control-sm" id="s2-borrowDate" required>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label">วันที่ตัด Stock คืน</label>
+                  <input type="date" class="form-control form-control-sm" id="s2-returnStockDate">
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label">ผู้บันทึก</label>
+                  <input type="text" class="form-control form-control-sm" id="s2-recorder" placeholder="ผู้บันทึก">
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label">หมายเหตุ</label>
+                  <input type="text" class="form-control form-control-sm" id="s2-remark" placeholder="หมายเหตุ...">
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn btn-sm btn-light w-50 w-md-auto" onclick="resetS2Form()">ยกเลิก</button>
+                <button type="submit" class="btn btn-sm btn-brown px-4 fw-bold w-50 w-md-auto"><i class="fa-solid fa-save me-1"></i> บันทึก</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ส่วนแสดงข้อมูล Sheet 2 -->
+      <div class="card card-custom">
+        <div class="card-body p-0">
+          <div class="table-responsive table-responsive-desktop" style="max-height: 500px;">
+            <table class="table table-custom table-hover mb-0" id="table-s2">
+              <thead>
+                <tr>
+                  <th class="text-center">จัดการ</th>
+                  <th>ประเภท</th>
+                  <th>หน่วยงาน</th>
+                  <th>รายการ</th>
+                  <th class="text-end">จำนวน</th>
+                  <th>หน่วย</th>
+                  <th>วันที่ยืม</th>
+                  <th>วันที่ตัด Stock คืน</th>
+                  <th>ผู้บันทึก</th>
+                  <th>หมายเหตุ</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-s2">
+                <tr><td colspan="10" class="text-center py-4 text-muted">กำลังโหลดข้อมูล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="responsive-card-list p-2" id="card-list-s2">
+            <div class="text-center text-muted py-3">กำลังโหลดข้อมูล...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let globalS1Data = [];
+    let globalS2Data = [];
+
+    window.onload = function() {
+      loadAutocomplete();
+      loadS1Data();
+      loadS2Data();
+      addS1ItemRow();
+    };
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('show');
+      backdrop.style.display = sidebar.classList.contains('show') ? 'block' : 'none';
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabId).style.display = 'block';
+      if(tabId === 'sidebar1') document.getElementById('btn-tab1').classList.add('active');
+      if(tabId === 'sidebar2') document.getElementById('btn-tab2').classList.add('active');
+
+      if (window.innerWidth < 992) {
+        toggleSidebar();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+
+    // ฟังก์ชันแปลงรูปแบบวันที่ปลอดภัยจาก Error
+    function formatDateTH(dateStr) {
+      if (!dateStr) return '-';
+      try {
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const year = d.getFullYear() + 543;
+        return `${day}/${month}/${year}`;
+      } catch (e) {
+        return dateStr;
+      }
+    }
+
+    function toInputDate(dateStr) {
+      if (!dateStr) return '';
+      try {
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        return d.toISOString().split('T')[0];
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function parseNum(val) {
+      const num = parseFloat(val);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function loadAutocomplete() {
+      google.script.run.withSuccessHandler(data => {
+        if (!data) return;
+        fillDatalist('dl-companies', data.companies || []);
+        fillDatalist('dl-drugs', [...(data.drugs || []), ...(data.supplies || [])]);
+        fillDatalist('dl-units', data.units || []);
+      }).getAutocompleteOptions();
+    }
+
+    function fillDatalist(elementId, items) {
+      const dl = document.getElementById(elementId);
+      if (!dl) return;
+      dl.innerHTML = '';
+      items.forEach(item => {
+        if(item) {
+          const opt = document.createElement('option');
+          opt.value = item;
+          dl.appendChild(opt);
+        }
+      });
+    }
+
+    // ==========================================
+    // SIDEBAR 1: ตรวจสอบสถานะยาและเวชภัณฑ์
+    // ==========================================
+    let s1ItemCount = 0;
+
+    function addS1ItemRow(itemData = {}) {
+      s1ItemCount++;
+      const container = document.getElementById('s1-items-container');
+      const rowId = `s1-row-item-${s1ItemCount}`;
+
+      const html = `
+        <div class="item-row-card" id="${rowId}">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold text-success" style="font-size: 0.85rem;">รายการสินค้า #${s1ItemCount}</span>
+            ${s1ItemCount > 1 ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeS1ItemRow('${rowId}')"><i class="fa-solid fa-trash"></i> ลบ</button>` : ''}
+          </div>
+          <div class="row g-2">
+            <div class="col-12 col-md-3">
+              <label class="form-label">รายการยา</label>
+              <input type="text" class="form-control form-control-sm item-drugName" list="dl-drugs" value="${itemData.drugName || ''}" placeholder="ชื่อยา...">
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label">รายการเวชภัณฑ์</label>
+              <input type="text" class="form-control form-control-sm item-supplyName" value="${itemData.supplyName || ''}" placeholder="ชื่อเวชภัณฑ์...">
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="form-label">ซื้อร่วม</label>
+              <select class="form-select form-select-sm item-jointPurchase">
+                <option value="ร่วมเขต" ${itemData.jointPurchase === 'ร่วมเขต' ? 'selected' : ''}>ร่วมเขต</option>
+                <option value="ร่วมจังหวัด" ${itemData.jointPurchase === 'ร่วมจังหวัด' ? 'selected' : ''}>ร่วมจังหวัด</option>
+                <option value="ไม่ซื้อร่วม" ${itemData.jointPurchase === 'ไม่ซื้อร่วม' || !itemData.jointPurchase ? 'selected' : ''}>ไม่ซื้อร่วม</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-1">
+              <label class="form-label">ED/NED</label>
+              <select class="form-select form-select-sm item-edNed">
+                <option value="ED" ${itemData.edNed === 'ED' || !itemData.edNed ? 'selected' : ''}>ED</option>
+                <option value="NED" ${itemData.edNed === 'NED' ? 'selected' : ''}>NED</option>
+                <option value="อื่นๆ" ${itemData.edNed === 'อื่นๆ' ? 'selected' : ''}>อื่นๆ</option>
+              </select>
+            </div>
+            <div class="col-4 col-md-1">
+              <label class="form-label">จำนวนซื้อ</label>
+              <input type="number" step="any" class="form-control form-control-sm item-qty" value="${itemData.qty || ''}" oninput="calcRowTotal('${rowId}')" required>
+            </div>
+            <div class="col-4 col-md-1">
+              <label class="form-label">ขนาดบรรจุ</label>
+              <input type="text" class="form-control form-control-sm item-packSize" value="${itemData.packSize || ''}" placeholder="ขนาด">
+            </div>
+            <div class="col-4 col-md-1">
+              <label class="form-label">ราคา/หน่วย</label>
+              <input type="number" step="any" class="form-control form-control-sm item-unitPrice" value="${itemData.unitPrice || ''}" oninput="calcRowTotal('${rowId}')" required>
+            </div>
+          </div>
+          <div class="text-end fw-bold text-dark mt-2" style="font-size: 0.85rem;">
+            มูลค่า: <span class="text-success item-totalValText">${parseNum(itemData.totalValue).toLocaleString('th-TH')}</span> บาท
+            <input type="hidden" class="item-totalValue" value="${parseNum(itemData.totalValue)}">
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+    }
+
+    function removeS1ItemRow(rowId) {
+      const el = document.getElementById(rowId);
+      if (el) el.remove();
+    }
+
+    function calcRowTotal(rowId) {
+      const card = document.getElementById(rowId);
+      const qty = parseNum(card.querySelector('.item-qty').value);
+      const price = parseNum(card.querySelector('.item-unitPrice').value);
+      const total = qty * price;
+      card.querySelector('.item-totalValText').innerText = total.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      card.querySelector('.item-totalValue').value = total;
+    }
+
+    function loadS1Data() {
+      google.script.run.withSuccessHandler(data => {
+        globalS1Data = data || [];
+        renderS1Table(globalS1Data);
+        renderS1CardsMobile(globalS1Data);
+      }).withFailureHandler(err => {
+        console.error(err);
+        document.getElementById('tbody-s1').innerHTML = `<tr><td colspan="15" class="text-center text-danger py-4">เกิดข้อผิดพลาดในการโหลดข้อมูล Sheet 1</td></tr>`;
+      }).getDataSheet1();
+    }
+
+    function renderS1Table(data) {
+      const tbody = document.getElementById('tbody-s1');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="15" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ Sheet 1</td></tr>';
+        return;
+      }
+
+      let html = '';
+      data.forEach(item => {
+        let billBadgeClass = 'status-not-ordered';
+        let billIcon = '🔴';
+        if (item['สถานะบิล'] === 'สั่งแล้ว') { billBadgeClass = 'status-ordered'; billIcon = '🟡'; }
+        if (item['สถานะบิล'] === 'ตามแล้ว') { billBadgeClass = 'status-followed'; billIcon = '🔵'; }
+        if (item['สถานะบิล'] === 'รับแล้ว') { billBadgeClass = 'status-received'; billIcon = '🟢'; }
+
+        let stockBadgeClass = 'stock-not-rec';
+        let stockIcon = '⏳';
+        if (item['สถานะคลัง'] === 'ตรวจรับแล้ว') { stockBadgeClass = 'stock-rec'; stockIcon = '✅'; }
+
+        const drugOrSupply = item['รายการยา'] || item['รายการเวชภัณฑ์'] || '-';
+        const val = parseNum(item['มูลค่า']);
+
+        html += `
+          <tr>
+            <td class="text-center" style="width: 80px;">
+              <button class="btn btn-sm btn-outline-primary py-0 px-1 me-1" onclick="editS1Item(${item._rowIndex})" title="แก้ไข"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger py-0 px-1" onclick="deleteS1Item(${item._rowIndex})" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+            </td>
+            <td><span class="badge-status ${billBadgeClass}">${billIcon} ${item['สถานะบิล'] || '-'}</span></td>
+            <td><span class="badge-status ${stockBadgeClass}">${stockIcon} ${item['สถานะคลัง'] || '-'}</span></td>
+            <td>${item['ขอซื้อ/ขอจ้าง'] || '-'}</td>
+            <td>${item['ขออนุมัติ'] || '-'}</td>
+            <td>${item['ใบสั่งซื้อ'] || '-'}</td>
+            <td>${item['บริษัท'] || '-'}</td>
+            <td class="fw-bold">${drugOrSupply}</td>
+            <td>${item['ซื้อร่วม'] || '-'}</td>
+            <td><span class="badge bg-secondary opacity-75">${item['ED/NED'] || '-'}</span></td>
+            <td class="text-end">${parseNum(item['จำนวนซื้อ']).toLocaleString('th-TH')} ${item['ขนาดบรรจุ'] ? '('+item['ขนาดบรรจุ']+')' : ''}</td>
+            <td class="text-end">${parseNum(item['ราคาต่อหน่วย']).toLocaleString('th-TH')}</td>
+            <td class="text-end fw-bold text-success">${val.toLocaleString('th-TH', {minimumFractionDigits: 2})}</td>
+            <td>${formatDateTH(item['วันที่ตรวจรับ'])}</td>
+            <td class="small text-muted">${item['หมายเหตุ'] || '-'}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderS1CardsMobile(data) {
+      const container = document.getElementById('card-list-s1');
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="text-center text-muted py-3">ไม่พบข้อมูล</div>';
+        return;
+      }
+
+      let html = '';
+      data.forEach(item => {
+        let billBadgeClass = 'status-not-ordered';
+        if (item['สถานะบิล'] === 'สั่งแล้ว') billBadgeClass = 'status-ordered';
+        if (item['สถานะบิล'] === 'ตามแล้ว') billBadgeClass = 'status-followed';
+        if (item['สถานะบิล'] === 'รับแล้ว') billBadgeClass = 'status-received';
+
+        const drugOrSupply = item['รายการยา'] || item['รายการเวชภัณฑ์'] || '-';
+        const val = parseNum(item['มูลค่า']);
+
+        html += `
+          <div class="mobile-data-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="badge-status ${billBadgeClass} me-1">${item['สถานะบิล'] || '-'}</span>
+                <span class="badge bg-light text-dark border">${item['สถานะคลัง'] || '-'}</span>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-primary py-0 px-2 me-1" onclick="editS1Item(${item._rowIndex})"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteS1Item(${item._rowIndex})"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="fw-bold text-dark fs-6">${drugOrSupply}</div>
+            <div class="small text-muted mb-2">บริษัท: ${item['บริษัท'] || '-'}</div>
+            <div class="row g-1 small border-top pt-2">
+              <div class="col-6">จำนวน: <b>${parseNum(item['จำนวนซื้อ']).toLocaleString('th-TH')}</b> (${item['ขนาดบรรจุ'] || '-'})</div>
+              <div class="col-6 text-end">มูลค่า: <b class="text-success">${val.toLocaleString('th-TH')}</b> บ.</div>
+              <div class="col-12 text-muted">วันตรวจรับ: ${formatDateTH(item['วันที่ตรวจรับ'])}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function handleS1Submit(e) {
+      e.preventDefault();
+      const rowIndex = document.getElementById('s1-row-index').value;
+      const itemId = document.getElementById('s1-item-id').value;
+
+      const billStatus = document.getElementById('s1-billStatus').value;
+      const stockStatus = document.getElementById('s1-stockStatus').value;
+      const reqNo = document.getElementById('s1-reqNo').value;
+      const apprNo = document.getElementById('s1-apprNo').value;
+      const poNo = document.getElementById('s1-poNo').value;
+      const company = document.getElementById('s1-company').value;
+      const projectNo = document.getElementById('s1-projectNo').value;
+      const orderDocNo = document.getElementById('s1-orderDocNo').value;
+      const receiveDate = document.getElementById('s1-receiveDate').value;
+      const sendDocDate = document.getElementById('s1-sendDocDate').value;
+      const returnDocDate = document.getElementById('s1-returnDocDate').value;
+      const poDate = document.getElementById('s1-poDate').value;
+      const submitChiefDate = document.getElementById('s1-submitChiefDate').value;
+      const billingDate = document.getElementById('s1-billingDate').value;
+      const remark = document.getElementById('s1-remark').value;
+
+      const itemRows = document.querySelectorAll('.item-row-card');
+      const itemsList = [];
+
+      itemRows.forEach(row => {
+        const drugName = row.querySelector('.item-drugName').value;
+        const supplyName = row.querySelector('.item-supplyName').value;
+        const jointPurchase = row.querySelector('.item-jointPurchase').value;
+        const edNed = row.querySelector('.item-edNed').value;
+        const qty = parseNum(row.querySelector('.item-qty').value);
+        const packSize = row.querySelector('.item-packSize').value;
+        const unitPrice = parseNum(row.querySelector('.item-unitPrice').value);
+        const totalValue = parseNum(row.querySelector('.item-totalValue').value);
+
+        itemsList.push({
+          id: itemId, billStatus, stockStatus, reqNo, apprNo, poNo, company,
+          drugName, supplyName, jointPurchase, edNed, qty, packSize, unitPrice, totalValue,
+          projectNo, orderDocNo, receiveDate, sendDocDate, returnDocDate, poDate, submitChiefDate, billingDate, remark
+        });
+      });
+
+      if (rowIndex) {
+        google.script.run.withSuccessHandler(() => {
+          showToast('แก้ไขข้อมูลสำเร็จ');
+          resetS1Form();
+          loadS1Data();
+          loadAutocomplete();
+        }).updateDataSheet1(parseInt(rowIndex), itemsList[0]);
+      } else {
+        google.script.run.withSuccessHandler(() => {
+          showToast('บันทึกข้อมูลเรียบร้อย');
+          resetS1Form();
+          loadS1Data();
+          loadAutocomplete();
+        }).saveDataSheet1Batch(itemsList);
+      }
+    }
+
+    function editS1Item(rowIndex) {
+      const item = globalS1Data.find(d => d._rowIndex === rowIndex);
+      if (!item) return;
+
+      document.getElementById('s1-row-index').value = rowIndex;
+      document.getElementById('s1-item-id').value = item['ID'] || '';
+      document.getElementById('s1-billStatus').value = item['สถานะบิล'] || 'ยังไม่ได้สั่ง';
+      document.getElementById('s1-stockStatus').value = item['สถานะคลัง'] || 'ยังไม่ได้ตรวจรับ';
+      document.getElementById('s1-reqNo').value = item['ขอซื้อ/ขอจ้าง'] || '';
+      document.getElementById('s1-apprNo').value = item['ขออนุมัติ'] || '';
+      document.getElementById('s1-poNo').value = item['ใบสั่งซื้อ'] || '';
+      document.getElementById('s1-company').value = item['บริษัท'] || '';
+      document.getElementById('s1-projectNo').value = item['เลขที่โครงการ'] || '';
+      document.getElementById('s1-orderDocNo').value = item['เลขที่ใบสั่งของ'] || '';
+      document.getElementById('s1-receiveDate').value = toInputDate(item['วันที่ตรวจรับ']);
+      document.getElementById('s1-sendDocDate').value = toInputDate(item['วันที่ส่งเอกสารต่อ']);
+      document.getElementById('s1-returnDocDate').value = toInputDate(item['วันที่รับเอกสารกลับ']);
+      document.getElementById('s1-poDate').value = toInputDate(item['วันที่ทำ PO']);
+      document.getElementById('s1-submitChiefDate').value = toInputDate(item['วันที่เสนอ หน.จนท.']);
+      document.getElementById('s1-billingDate').value = toInputDate(item['วันที่ส่งตั้งเบิก']);
+      document.getElementById('s1-remark').value = item['หมายเหตุ'] || '';
+
+      document.getElementById('s1-items-container').innerHTML = '';
+      s1ItemCount = 0;
+      addS1ItemRow({
+        drugName: item['รายการยา'],
+        supplyName: item['รายการเวชภัณฑ์'],
+        jointPurchase: item['ซื้อร่วม'],
+        edNed: item['ED/NED'],
+        qty: item['จำนวนซื้อ'],
+        packSize: item['ขนาดบรรจุ'],
+        unitPrice: item['ราคาต่อหน่วย'],
+        totalValue: item['มูลค่า']
+      });
+
+      document.getElementById('add-item-btn-wrapper').style.display = 'none';
+      document.getElementById('s1-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-warning me-1"></i> แก้ไขข้อมูลสถานะยา/เวชภัณฑ์';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteS1Item(rowIndex) {
+      if (confirm('คุณต้องการลบรายการนี้ใช่หรือไม่?')) {
+        google.script.run.withSuccessHandler(() => {
+          showToast('ลบรายการเรียบร้อย');
+          loadS1Data();
+        }).deleteDataSheet1(rowIndex);
+      }
+    }
+
+    function resetS1Form() {
+      document.getElementById('form-s1').reset();
+      document.getElementById('s1-row-index').value = '';
+      document.getElementById('s1-item-id').value = '';
+      document.getElementById('s1-items-container').innerHTML = '';
+      document.getElementById('add-item-btn-wrapper').style.display = 'block';
+      document.getElementById('s1-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square me-1"></i> บันทึกข้อมูลสถานะยา/เวชภัณฑ์';
+      s1ItemCount = 0;
+      addS1ItemRow();
+    }
+
+    // ==========================================
+    // SIDEBAR 2: ระบบยืมยาและเวชภัณฑ์
+    // ==========================================
+    function loadS2Data() {
+      google.script.run.withSuccessHandler(data => {
+        globalS2Data = data || [];
+        renderS2Table(globalS2Data);
+        renderS2CardsMobile(globalS2Data);
+      }).withFailureHandler(err => {
+        console.error(err);
+        document.getElementById('tbody-s2').innerHTML = `<tr><td colspan="10" class="text-center text-danger py-4">เกิดข้อผิดพลาดในการโหลดข้อมูล Sheet 2</td></tr>`;
+      }).getDataSheet2();
+    }
+
+    function renderS2Table(data) {
+      const tbody = document.getElementById('tbody-s2');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">ไม่พบข้อมูลในระบบ Sheet 2</td></tr>';
+        return;
+      }
+
+      let html = '';
+      data.forEach(item => {
+        const typeIcon = item['ประเภท'] === 'เวชภัณฑ์' ? '🩺' : '💊';
+        
+        html += `
+          <tr>
+            <td class="text-center" style="width: 80px;">
+              <button class="btn btn-sm btn-outline-primary py-0 px-1 me-1" onclick="editS2Item(${item._rowIndex})" title="แก้ไข"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger py-0 px-1" onclick="deleteS2Item(${item._rowIndex})" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+            </td>
+            <td><span class="badge bg-light text-dark border">${typeIcon} ${item['ประเภท'] || 'ยา'}</span></td>
+            <td class="fw-bold">${item['หน่วยงาน'] || '-'}</td>
+            <td>${item['รายการ'] || '-'}</td>
+            <td class="text-end fw-bold">${parseNum(item['จำนวน']).toLocaleString('th-TH')}</td>
+            <td>${item['หน่วย'] || '-'}</td>
+            <td>${formatDateTH(item['วันที่ยืม'])}</td>
+            <td>${formatDateTH(item['วันที่ตัด Stock คืน'])}</td>
+            <td>${item['ผู้บันทึก'] || '-'}</td>
+            <td class="small text-muted">${item['หมายเหตุ'] || '-'}</td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderS2CardsMobile(data) {
+      const container = document.getElementById('card-list-s2');
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="text-center text-muted py-3">ไม่พบข้อมูลรายการยืม</div>';
+        return;
+      }
+
+      let html = '';
+      data.forEach(item => {
+        const typeIcon = item['ประเภท'] === 'เวชภัณฑ์' ? '🩺' : '💊';
+
+        html += `
+          <div class="mobile-data-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-light text-dark border">${typeIcon} ${item['ประเภท'] || 'ยา'}</span>
+              <div>
+                <button class="btn btn-sm btn-outline-primary py-0 px-2 me-1" onclick="editS2Item(${item._rowIndex})"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteS2Item(${item._rowIndex})"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="fw-bold text-dark fs-6">${item['รายการ'] || '-'}</div>
+            <div class="small text-muted mb-2">หน่วยงานยืม: <b>${item['หน่วยงาน'] || '-'}</b></div>
+            <div class="row g-1 small border-top pt-2">
+              <div class="col-6">จำนวนยืม: <b>${parseNum(item['จำนวน']).toLocaleString('th-TH')}</b> ${item['หน่วย'] || ''}</div>
+              <div class="col-6 text-end">ยืมเมื่อ: ${formatDateTH(item['วันที่ยืม'])}</div>
+              <div class="col-12 text-muted">ตัด Stock คืน: ${formatDateTH(item['วันที่ตัด Stock คืน'])}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function handleS2Submit(e) {
+      e.preventDefault();
+      const rowIndex = document.getElementById('s2-row-index').value;
+      const itemId = document.getElementById('s2-item-id').value;
+
+      const itemData = {
+        id: itemId,
+        department: document.getElementById('s2-department').value,
+        itemType: document.getElementById('s2-itemType').value,
+        itemName: document.getElementById('s2-itemName').value,
+        qty: parseNum(document.getElementById('s2-qty').value),
+        unit: document.getElementById('s2-unit').value,
+        borrowDate: document.getElementById('s2-borrowDate').value,
+        returnStockDate: document.getElementById('s2-returnStockDate').value,
+        recorder: document.getElementById('s2-recorder').value,
+        remark: document.getElementById('s2-remark').value
+      };
+
+      if (rowIndex) {
+        google.script.run.withSuccessHandler(() => {
+          showToast('แก้ไขรายการยืมเรียบร้อย');
+          resetS2Form();
+          loadS2Data();
+          loadAutocomplete();
+        }).updateDataSheet2(parseInt(rowIndex), itemData);
+      } else {
+        google.script.run.withSuccessHandler(() => {
+          showToast('บันทึกการยืมเรียบร้อย');
+          resetS2Form();
+          loadS2Data();
+          loadAutocomplete();
+        }).saveDataSheet2(itemData);
+      }
+    }
+
+    function editS2Item(rowIndex) {
+      const item = globalS2Data.find(d => d._rowIndex === rowIndex);
+      if (!item) return;
+
+      document.getElementById('s2-row-index').value = rowIndex;
+      document.getElementById('s2-item-id').value = item['ID'] || '';
+      document.getElementById('s2-department').value = item['หน่วยงาน'] || '';
+      document.getElementById('s2-itemType').value = item['ประเภท'] || 'ยา';
+      document.getElementById('s2-itemName').value = item['รายการ'] || '';
+      document.getElementById('s2-qty').value = item['จำนวน'] || '';
+      document.getElementById('s2-unit').value = item['หน่วย'] || '';
+      document.getElementById('s2-borrowDate').value = toInputDate(item['วันที่ยืม']);
+      document.getElementById('s2-returnStockDate').value = toInputDate(item['วันที่ตัด Stock คืน']);
+      document.getElementById('s2-recorder').value = item['ผู้บันทึก'] || '';
+      document.getElementById('s2-remark').value = item['หมายเหตุ'] || '';
+
+      document.getElementById('s2-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-warning me-1"></i> แก้ไขรายการยืมยา/เวชภัณฑ์';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteS2Item(rowIndex) {
+      if (confirm('คุณต้องการลบรายการยืมนี้ใช่หรือไม่?')) {
+        google.script.run.withSuccessHandler(() => {
+          showToast('ลบรายการยืมเรียบร้อย');
+          loadS2Data();
+        }).deleteDataSheet2(rowIndex);
+      }
+    }
+
+    function resetS2Form() {
+      document.getElementById('form-s2').reset();
+      document.getElementById('s2-row-index').value = '';
+      document.getElementById('s2-item-id').value = '';
+      document.getElementById('s2-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square me-1"></i> บันทึกรายการยืมยา/เวชภัณฑ์';
+    }
+
+    function exportToExcel(tableId, fileName) {
+      const table = document.getElementById(tableId);
+      const wb = XLSX.utils.table_to_book(table, { sheet: "Data" });
+      XLSX.writeFile(wb, `${fileName}_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+  </script>
+</body>
+</html>
